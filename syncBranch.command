@@ -9,8 +9,9 @@ fi
 
 CURR_BRANCH="$1"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)" || exit 1
-TEAM5_ROOT="$(cd "$SCRIPT_DIR/.." && pwd -P)" || exit 1
-HEARTHSTONE_ROOT="$(cd "$TEAM5_ROOT/Hearthstone" && pwd -P)" || exit 1
+source "$SCRIPT_DIR/loadConfig.sh" || exit 1
+load_hearthstone_root "$SCRIPT_DIR" || exit 1
+HEARTHSTONE_ROOT="$(cd "$HEARTHSTONE_ROOT" && pwd -P)" || exit 1
 BRANCH_PATH="$HEARTHSTONE_ROOT/$CURR_BRANCH"
 
 if [[ ! -d "$BRANCH_PATH" ]]; then
@@ -19,7 +20,7 @@ if [[ ! -d "$BRANCH_PATH" ]]; then
 fi
 
 BRANCH_PATH="$(cd "$BRANCH_PATH" && pwd -P)" || exit 1
-if [[ "$BRANCH_PATH" != "$HEARTHSTONE_ROOT/"* ]]; then
+if [[ "$BRANCH_PATH" != "${HEARTHSTONE_ROOT%/}/"* ]]; then
 	echo "Branch directory is outside Hearthstone root: $BRANCH_PATH" >&2
 	exit 1
 fi

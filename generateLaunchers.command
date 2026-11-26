@@ -3,8 +3,8 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-TEAM5_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-HEARTHSTONE_ROOT="$TEAM5_ROOT/Hearthstone"
+source "$SCRIPT_DIR/loadConfig.sh" || exit 1
+load_hearthstone_root "$SCRIPT_DIR" || exit 1
 LAUNCHER_SCRIPT="$SCRIPT_DIR/launchUnityEditor.command"
 IMPORT_DBF_SCRIPT="$SCRIPT_DIR/importDbf.command"
 SYNC_SCRIPT="$SCRIPT_DIR/syncBranch.command"

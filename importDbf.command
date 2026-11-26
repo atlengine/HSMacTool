@@ -7,9 +7,13 @@ if [[ -z "$CURR_BRANCH" ]]; then
 	exit 1
 fi
 
-PROJECT_PATH="$HOME/Team5/Hearthstone/$CURR_BRANCH/Pegasus/Client"
-GAME_FOLDER="$HOME/Team5/Hearthstone/$CURR_BRANCH/Pegasus/Assets/Game"
-DESIGN_DATA_PATH="$HOME/Team5/Hearthstone/$CURR_BRANCH/Pegasus/Assets/source/DesignData"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)" || exit 1
+source "$SCRIPT_DIR/loadConfig.sh" || exit 1
+load_hearthstone_root "$SCRIPT_DIR" || exit 1
+
+PROJECT_PATH="$HEARTHSTONE_ROOT/$CURR_BRANCH/Pegasus/Client"
+GAME_FOLDER="$HEARTHSTONE_ROOT/$CURR_BRANCH/Pegasus/Assets/Game"
+DESIGN_DATA_PATH="$HEARTHSTONE_ROOT/$CURR_BRANCH/Pegasus/Assets/source/DesignData"
 DBF_PATH="$PROJECT_PATH/UnimportedAssets/DBF"
 TMPL_FOLDER=$DESIGN_DATA_PATH/DBFTemplates
 DBFTEMPLATES_PATH="$PROJECT_PATH/UnimportedAssets/DBF"
