@@ -36,7 +36,6 @@ else
 	exit 1
 fi
 
-"$EMBED_REFRESH_SCRIPT" "$CURR_BRANCH" || exit 1
+"$EMBED_REFRESH_SCRIPT" "$CURR_BRANCH"
 
-nohup "$UNITY_EXE" -disable-assembly-updater --subProject --disable-perforce -projectPath "$PROJECT_PATH" -buildTarget osx >/dev/null 2>&1 &
-exit 0
+open -n -a "$UNITY_EXE" --args -disable-assembly-updater --subProject --disable-perforce -projectPath "$PROJECT_PATH" -buildTarget osx
