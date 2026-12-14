@@ -24,7 +24,7 @@ for branch_dir in "$HEARTHSTONE_ROOT"/*/; do
 	branch_name="${branch_dir%/}"
 	branch_name="${branch_name##*/}"
 	echo "Embedding RefreshOnPlay: $branch_name"
-	if ! "$EMBED_REFRESH_SCRIPT" "$branch_name"; then
+	if ! "$EMBED_REFRESH_SCRIPT" "$branch_name" --force; then
 		echo "Failed to embed RefreshOnPlay: $branch_name" >&2
 		status=1
 	fi

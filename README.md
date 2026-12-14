@@ -11,6 +11,10 @@ Paths may contain spaces. This setting is shared by the launcher, launcher
 generator, branch sync, DBF import, and RefreshOnPlay embedding scripts. The
 archive script uses its own archive destination and is unaffected.
 
-Run `provideRefreshOnPlay.command` to copy `RefreshOnPlay.cs` into
-`Pegasus/Client/Assets/Editor` in each branch containing a Unity client project.
-Existing destination files are left unchanged.
+Run `provideRefreshOnPlay.command` to copy `RefreshOnPlay.cs` into existing
+`Pegasus/Client/Assets/Editor` directories, overwriting existing files. Branches
+without an `Editor` directory are skipped. The Unity launcher leaves existing
+files unchanged.
+
+To copy for a single branch, run `embedRefreshOnPlay.command <branch>`. Add
+`--force` to overwrite an existing destination file.
